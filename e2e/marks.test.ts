@@ -11,3 +11,17 @@ test.beforeEach(async ({ page }) => {
 test("marks are placed", async ({ page }) => {
   await expect(page).toHaveScreenshot();
 });
+
+test("marks can be enabled after mounting", async ({ page }) => {
+  await page.goto(getTestUrl(Examples.DYNAMIC_MARKS));
+  const marks = page.locator("[data-range-mark]");
+  const toggle = page.getByRole("button", { name: "Toggle marks" });
+
+  await expect(marks).toHaveCount(0);
+  await toggle.click();
+  await expect(marks).toHaveCount(101);
+  await toggle.click();
+  await expect(marks).toHaveCount(0);
+  await toggle.click();
+  await expect(marks).toHaveCount(101);
+});

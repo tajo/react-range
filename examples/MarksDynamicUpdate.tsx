@@ -6,6 +6,7 @@ import {
 } from "../src/index";
 
 const UpdatingMarks: React.FC<{ rtl: boolean }> = ({ rtl }) => {
+  const [showMarks, setShowMarks] = useState(false);
   const [values, setValues] = React.useState([50]);
   const [selectedMax, setSelectedMax] = useState(100);
   const [maxOptions] = useState([100, 150, 200, 250, 300]);
@@ -38,21 +39,26 @@ const UpdatingMarks: React.FC<{ rtl: boolean }> = ({ rtl }) => {
         max={selectedMax}
         rtl={rtl}
         onChange={(values) => setValues(values)}
-        renderMark={({ props, index }) => (
-          <div
-            {...props}
-            key={props.key}
-            style={{
-              ...props.style,
-              height: "16px",
-              width: "2px",
-              backgroundColor:
-                index * selectedStep + selectedMin < values[0]
-                  ? "#548BF4"
-                  : "#ccc",
-            }}
-          />
-        )}
+        renderMark={
+          showMarks
+            ? ({ props, index }) => (
+                <div
+                  {...props}
+                  key={props.key}
+                  data-range-mark
+                  style={{
+                    ...props.style,
+                    height: "16px",
+                    width: "2px",
+                    backgroundColor:
+                      index * selectedStep + selectedMin < values[0]
+                        ? "#548BF4"
+                        : "#ccc",
+                  }}
+                />
+              )
+            : undefined
+        }
         renderTrack={({ props, children }) => (
           <div
             onMouseDown={props.onMouseDown}
@@ -111,6 +117,12 @@ const UpdatingMarks: React.FC<{ rtl: boolean }> = ({ rtl }) => {
         )}
       />
       <div>
+        <button
+          type="button"
+          onClick={() => setShowMarks((visible) => !visible)}
+        >
+          Toggle marks
+        </button>
         <output
           style={{
             display: "flex",
