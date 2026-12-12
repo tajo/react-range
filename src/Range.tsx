@@ -97,22 +97,23 @@ class Range extends React.Component<IProps> {
   }
 
   componentDidUpdate(prevProps: IProps, prevState: any) {
-    const { max, min, step, values, rtl } = this.props;
-    if (
-      prevProps.max !== max ||
-      prevProps.min !== min ||
-      prevProps.step !== step
-    ) {
+    const { max, min, step, values, rtl, renderMark } = this.props;
+    const markRendererChanged = !!prevProps.renderMark !== !!renderMark;
+    const rangeChanged =
+      prevProps.max !== max || prevProps.min !== min || prevProps.step !== step;
+    if (rangeChanged || markRendererChanged) {
       this.updateMarkRefs(this.props);
     }
     translateThumbs(this.getThumbs(), this.getOffsets(), rtl);
     // ensure offsets are calculated when the refs for the marks have been created
     // and those refs have been mounted to the dom
     // on the state update in calculateOffsets with new markOffsets are calculated
+    if (markRendererChanged && !renderMark) {
+      this.setState({ markOffsets: [] });
+    }
     if (
-      prevProps.max !== max ||
-      prevProps.min !== min ||
-      prevProps.step !== step ||
+      rangeChanged ||
+      markRendererChanged ||
       prevState.markOffsets.length !== this.state.markOffsets.length
     ) {
       this.calculateMarkOffsets();
