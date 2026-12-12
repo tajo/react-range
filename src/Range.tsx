@@ -141,6 +141,7 @@ class Range extends React.Component<IProps> {
     document.removeEventListener("touchstart", this.onMouseOrTouchStart as any);
     document.removeEventListener("mouseup", this.schdOnEnd as any);
     document.removeEventListener("touchend", this.schdOnEnd as any);
+    document.removeEventListener("touchcancel", this.schdOnEnd);
     this.resizeObserver.unobserve(this.trackRef.current!);
   }
 
